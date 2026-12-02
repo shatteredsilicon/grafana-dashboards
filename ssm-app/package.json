@@ -46,7 +46,9 @@
     "source-map-loader": "^5.0.0",
     "style-loader": "^4.0.0",
     "ts-node": "^10.9.2",
-    "webpack": "^5.105.4"
+    "webpack": "^5.105.4",
+    "cross-spawn": "~7.1.0",
+    "terser": "~5.51.3"
   },
   "devDependencies": {
     "@types/file-saver-es": "^2.0.3",
