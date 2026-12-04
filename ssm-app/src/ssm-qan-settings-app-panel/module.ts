@@ -12,23 +12,18 @@ export class PanelCtrl extends MetricsPanelCtrl {
 
     events: any;
 
-    base_url = '/qan/settings?var-host=';
-
 	constructor($scope, $injector, templateSrv, $sce, $http) {
 		super($scope, $injector);
 		$scope.trustSrc = (src) => $sce.trustAsResourceUrl(src);
-		$scope.qanParams = {
-			'theme': config.bootData.user.lightTheme ? 'light' : 'dark'
-		};
 
 		const setUrl = () => {
 		    // translates Grafana's variables into iframe's URL;
-			$scope.url = this.base_url + $injector.get('templateSrv').getVariables()[0].current.value;
-			$scope.url += '&theme=' + $scope.qanParams.theme;
+			$scope.url = `/qan/settings?${this.encodeData({'var-host': $injector.get('templateSrv').getVariables()[0].current.value, 'var-type': $injector.get('templateSrv').getVariables()[1].current.value, 'theme': config.bootData.user.lightTheme ? 'light' : 'dark'})}`;
 		};
 		this.events.on('data-received', setUrl);
 		this.events.on('data-snapshot-load', setUrl);
 		$scope.$root.onAppEvent('template-variable-value-updated', setUrl);
+
 		setUrl();
 	}
 
@@ -78,5 +73,11 @@ export class PanelCtrl extends MetricsPanelCtrl {
         const menu = (<any>elem[0].ownerDocument.getElementsByClassName('dropdown-menu'));
 
         [].forEach.call(menu, e => e.setAttribute('style', 'z-index: 1001'));
+    }
+
+    private encodeData(data: Object): string {
+        return Object.keys(data)
+            .map(key => data.hasOwnProperty(key) ? `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}` : null)
+            .join('&');
     }
 }

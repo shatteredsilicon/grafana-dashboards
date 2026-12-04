@@ -14,6 +14,7 @@ export class PanelCtrl extends MetricsPanelCtrl {
         super($scope, $injector);
         $scope.qanParams = {
             'var-host': null,
+            'var-type': null,
             'from': null,
             'search': '',
             'queryID': null,
@@ -178,6 +179,7 @@ export class PanelCtrl extends MetricsPanelCtrl {
     // translates Grafana's variables into iframe's URL;
     private setUrl($scope, templateSrv) {
         $scope.qanParams['var-host'] = templateSrv.getVariables()[0].current.value;
+        $scope.qanParams['var-type'] = templateSrv.getVariables()[1].current.value;
     }
 
     private resetUrl($scope) {
