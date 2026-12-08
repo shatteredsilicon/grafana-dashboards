@@ -386,7 +386,7 @@ class SSMTextPanelCtrl extends MetricsPanelCtrl {
 
     try {
       zip.add(
-        `${instance.Name}/report.md`,
+        `${instance.Name}/${instance.Name}.md`,
         new TextReader(
           Mustache.render(
             reportMD,
@@ -654,7 +654,7 @@ class SSMTextPanelCtrl extends MetricsPanelCtrl {
       AgentUUID: instance.Agent?.UUID,
       Service: 'query',
       Cmd: 'Explain',
-      Data: btoa(JSON.stringify(data))
+      Data: encodeBase64Utf8(JSON.stringify(data))
     };
 
     return fetch(url, {
@@ -669,7 +669,7 @@ class SSMTextPanelCtrl extends MetricsPanelCtrl {
         if (res === undefined || res?.['Error']) {
           return res?.['Error'];
         }
-        return JSON.parse(atob(res?.['Data']))?.['Classic'];
+        return JSON.parse(decodeBase64Utf8(res?.['Data']))?.['Classic'];
       })
       .catch(e => {
         console.log(`WARNING: failed to get explain for '${instance.Name}': `, e);
@@ -936,7 +936,7 @@ function parseSize(input: string): number {
     pib: 1024 ** 5,
   };
 
-  const match = input.trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+))\s*([a-z]+)?$/i);
+  const match = input?.trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+))\s*([a-z]+)?$/i);
   if (!match) {
     return Number(input);
   }
@@ -1036,6 +1036,24 @@ const keyBufSizeConclusion = (instance: string, current: string, proposed: strin
   } else {
     return 'key_buffer_size should be sized to accommodate all MyISAM indexes. Propose setting this to [proposed]. It is worth noting that use of MyISAM is sub-optimal for most workloads, so it is worth verifying if there is an overwhelming reason for using it on this system.';
   }
+}
+
+function encodeBase64Utf8(str: string): string {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function decodeBase64Utf8(base64: string): string {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
 }
 
 export { SSMTextPanelCtrl, SSMTextPanelCtrl as PanelCtrl };
