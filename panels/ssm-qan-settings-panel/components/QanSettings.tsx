@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef, ReactNode } from 'react';
 import { RefreshEvent } from '@grafana/runtime';
-import { formattedValueToString, getValueFormat, PanelProps } from '@grafana/data';
+import { formattedValueToString, getValueFormat, GrafanaTheme2, PanelProps } from '@grafana/data';
 import { Alert, Box, Button, Checkbox, Collapse, Combobox, IconButton, InlineLabel, Input, RadioButtonGroup, Stack, Text, useStyles2 } from '@grafana/ui';
 import { AgentDefaults, AgentLog, AgentStatus, QanSettingsOptions, ExampleResolution } from '../types';
 import { useInstance, Instance } from '../../useInstance';
-import { css } from '@emotion/css';
+import { css, cx } from '@emotion/css';
 import { formatDistanceToNow } from 'date-fns';
 import { useRDS } from 'panels/useRDS';
 
@@ -31,16 +31,48 @@ const LOG_PERIODS = [{
   value: 5 * 24 * 60 * 60
 }]
 
-const getStyles = () => {
+const getStyles = (theme: GrafanaTheme2) => {
   return {
-    td: css`
-      padding: 4px 8px;
+    table: css`
+      border-collapse: collapse;
+      background-color: ${theme.colors.background.primary};
+      color: ${theme.colors.text.primary};
+      border: 1px solid ${theme.colors.border.weak};
+    `,
+    logTable: css`
+      min-width: 100%;
+    `,
+    tr: css`
+      border-bottom: 1px solid ${theme.colors.border.weak};
+      &:last-child {
+        border-bottom: none;
+      }
+      &:hover {
+        background-color: ${theme.components.table.rowHoverBackground};
+      }
     `,
     th: css`
-      padding: 4px 8px;
-    `
-  }
-}
+      padding: ${theme.spacing(0.75, 1)};
+      text-align: left;
+      font-weight: ${theme.typography.fontWeightMedium};
+      color: ${theme.colors.text.primary};
+      background-color: ${theme.colors.background.secondary};
+      border-bottom: 1px solid ${theme.colors.border.weak};
+      border-right: 1px solid ${theme.colors.border.weak};
+      &:last-child {
+        border-right: none;
+      }
+    `,
+    td: css`
+      padding: ${theme.spacing(0.75, 1)};
+      color: ${theme.colors.text.primary};
+      border-right: 1px solid ${theme.colors.border.weak};
+      &:last-child {
+        border-right: none;
+      }
+    `,
+  };
+};
 
 export const QanSettingsPanel: React.FC<Props> = ({ eventBus, replaceVariables }) => {
   const styles = useStyles2(getStyles);
@@ -474,13 +506,15 @@ export const QanSettingsPanel: React.FC<Props> = ({ eventBus, replaceVariables }
               ? <Stack direction='row' justifyContent='center'>
                   <Stack minWidth='40%' maxWidth='80%'><Alert title='' security='error'>{ statusError }</Alert></Stack>
                 </Stack>
-              : <table border={1}>
-                  {status && Object.keys(status).map((k)=>(
-                    <tr>
-                      <td className={styles.td}>{k}</td>
-                      <td className={styles.td}>{status[k as keyof AgentStatus]}</td>
-                    </tr>
-                  ))}
+              : <table className={styles.table}>
+                  <tbody>
+                    {status && Object.keys(status).map((k)=>(
+                      <tr key={k} className={styles.tr}>
+                        <td className={styles.td}>{k}</td>
+                        <td className={styles.td}>{status[k as keyof AgentStatus]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
                 </table>
           )
         }
@@ -506,8 +540,8 @@ export const QanSettingsPanel: React.FC<Props> = ({ eventBus, replaceVariables }
             ? <Stack direction='row' justifyContent='center'>
                 <Stack minWidth='40%' maxWidth='80%'><Alert title='' security='error'>{ logError }</Alert></Stack>
               </Stack>
-            : <table border={1} cellPadding={1} style={{minWidth: '100%'}}>
-                <thead className={styles.th}>
+            : <table className={cx(styles.table, styles.logTable)}>
+                <thead>
                   <tr>
                     <th className={styles.th}>Timestamp</th>
                     <th className={styles.th}>Service</th>
@@ -516,8 +550,8 @@ export const QanSettingsPanel: React.FC<Props> = ({ eventBus, replaceVariables }
                   </tr>
                 </thead>
                 <tbody>
-                  {logs && logs.map(log=>(
-                    <tr>
+                  {logs && logs.map((log, idx)=>(
+                    <tr key={`${log.Ts}-${idx}`} className={styles.tr}>
                       <td className={styles.td}>{log.Ts}</td>
                       <td className={styles.td}>{log.Service}</td>
                       <td className={styles.td}>{log.Level}</td>
