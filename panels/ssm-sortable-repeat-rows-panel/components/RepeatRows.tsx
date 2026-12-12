@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
 import { BigValue, CollapsableSection, DataLinksContextMenu, Dropdown, Icon, IconButton, Menu, PanelChrome, SingleStatBaseOptions, Text, useStyles2, useTheme2 } from '@grafana/ui';
 import { translateGrafanaGridWidth, translateGrafanaGridHeight, getGrafanaGridStyles, GRAFANA_GRID_CELL_VMARGIN } from 'panels/utils';
 import { RangeStat } from 'panels/ssm-rangestat-panel/components/RangeStat';
+import { RangeStatOptions } from 'panels/ssm-rangestat-panel/types';
 
 interface Props extends PanelProps<RepeatRowsOptions> { }
 
@@ -157,6 +158,7 @@ const SortableRepeatRow: React.FC<{
               )
             case "ssm-rangestat-panel":
               return <RangeStat
+                options={panel.options as RangeStatOptions}
                 state={data[panelIdx]?.state ?? LoadingState.NotStarted}
                 series={data[panelIdx]?.data}
                 width={innerWidth}

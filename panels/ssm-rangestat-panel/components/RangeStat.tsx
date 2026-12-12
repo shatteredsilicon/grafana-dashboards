@@ -6,18 +6,19 @@ import { getValueField } from 'panels/utils';
 
 interface Props extends PanelProps<RangeStatOptions> { }
 
-export const RangeStatPanel: React.FC<Props> = ({ data, width, height }) => {
-  return <RangeStat state={data.state} series={data.series} width={width} height={height} />
+export const RangeStatPanel: React.FC<Props> = ({ options, data, width, height }) => {
+  return <RangeStat options={options} state={data.state} series={data.series} width={width} height={height} />
 }
 
 interface RangeStatProps {
   width: number;
   height: number;
+  options: RangeStatOptions;
   state: LoadingState;
   series: DataFrame[];
 }
 
-export const RangeStat: React.FC<RangeStatProps> = ({ state, series, width, height }) => {
+export const RangeStat: React.FC<RangeStatProps> = ({ options, state, series, width, height }) => {
   const [content, setContent] = useState<string>('N/A');
 
   useEffect(()=>{
@@ -49,6 +50,7 @@ export const RangeStat: React.FC<RangeStatProps> = ({ state, series, width, heig
       theme={useTheme2()}
       justifyMode={BigValueJustifyMode.Center}
       textMode={BigValueTextMode.Value}
+      text={options.text}
       value={{
         text: content,
         numeric: 0

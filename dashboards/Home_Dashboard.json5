@@ -167,7 +167,6 @@
           "content": "<br>\n<div class=\"text-center dashboard-header\">\n<img src=\"/graph/public/img/ssm-logo.png\" height=\"60px\" width=\"60px\">\n  <span style=\"border-image: linear-gradient(90deg,rgba(102, 204, 255, .7) 0,rgba(3, 131, 145,.7) 50%,rgba(35, 43, 52,.7));border-image-slice: 1;\">Shattered Silicon Monitoring</span>\n</div>",
           "mode": "html"
         },
-        "pluginVersion": "9.5.7",
         "style": {},
         "targets": [
           {
@@ -224,7 +223,6 @@
           "content": "**Overview**  \nShattered Silicon Monitoring (SSM) is a free and open-source platform for managing and monitoring MySQL, MariaDB, MongoDB, ProxySQL and Linux performance, and provides time-based analysis to ensure that your database works as efficiently as possible. It is a fork of [PMM 1.x](https://github.com/percona/pmm/tree/1.x) and containing various fixes and improvements.  \n\n**Documentation**  \nPlease consult the official [SSM documentation](https://shatteredsilicon.net/software/ssm/documentation/) to learn more about SSM. Also of interest may also be the [FAQ](https://shatteredsilicon.net/software/ssm/documentation/latest/faq.html) for common questions about SSM. \n\n**Community and Blogs**  \nIf you think you have encountered a bug in SSM, please raise an issue on [github](https://github.com/shatteredsilicon/ssm/issues). We will publish SSM announcements and use cases on the [Shattered Silicon Blog](https://shatteredsilicon.net/blog)  \n\n**Get Help from Shattered Silicon**  \nAre you looking for assistance that comes with response-time guarantees? Let our [Support team](https://shatteredsilicon.net/mariadb-mysql-support/) help you!  \n\n\n\n",
           "mode": "markdown"
         },
-        "pluginVersion": "9.5.7",
         "targets": [
           {
             "datasource": {
@@ -257,7 +255,6 @@
           "showStarred": true,
           "tags": []
         },
-        "pluginVersion": "9.5.7",
         "tags": [],
         "targets": [
           {
@@ -276,10 +273,6 @@
         },
         "fieldConfig": {
           "defaults": {
-            "color": {
-              "fixedColor": "rgb(31, 120, 193)",
-              "mode": "fixed"
-            },
             "decimals": 0,
             "mappings": [
               {
@@ -296,12 +289,8 @@
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "green",
-                  "value": null
-                },
-                {
-                  "color": "red",
-                  "value": 80
+                  "color": "text",
+                  "value": 0
                 }
               ]
             },
@@ -319,20 +308,10 @@
         "links": [],
         "maxDataPoints": 100,
         "options": {
-          "colorMode": "none",
-          "graphMode": "area",
-          "justifyMode": "auto",
-          "orientation": "horizontal",
-          "reduceOptions": {
-            "calcs": [
-              "lastNotNull"
-            ],
-            "fields": "",
-            "values": false
-          },
-          "textMode": "value"
+          "text": {
+            "valueSize": 18
+          }
         },
-        "pluginVersion": "9.5.7",
         "targets": [
           {
             "datasource": {
@@ -357,26 +336,14 @@
         },
         "fieldConfig": {
           "defaults": {
-            "color": {
-              "fixedColor": "rgb(31, 120, 193)",
-              "mode": "fixed"
-            },
             "decimals": 0,
             "mappings": [],
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "rgba(245, 54, 54, 0.9)",
-                  "value": null
-                },
-                {
-                  "color": "rgba(237, 129, 40, 0.89)",
-                  "value": 300
-                },
-                {
-                  "color": "rgba(50, 172, 45, 0.97)",
-                  "value": 3600
+                  "color": "text",
+                  "value": 0
                 }
               ]
             },
@@ -394,20 +361,10 @@
         "links": [],
         "maxDataPoints": 100,
         "options": {
-          "colorMode": "none",
-          "graphMode": "area",
-          "justifyMode": "auto",
-          "orientation": "horizontal",
-          "reduceOptions": {
-            "calcs": [
-              "lastNotNull"
-            ],
-            "fields": "",
-            "values": false
-          },
-          "textMode": "value"
+          "text": {
+            "valueSize": 18
+          }
         },
-        "pluginVersion": "9.5.7",
         "targets": [
           {
             "calculatedInterval": "10m",
@@ -541,7 +498,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "targets": [
@@ -657,7 +614,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "targets": [
@@ -759,7 +716,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -853,7 +813,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -955,7 +918,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "links": [
@@ -1053,7 +1016,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -1165,7 +1131,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "targets": [
@@ -1356,7 +1322,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "targets": [
@@ -1428,7 +1394,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -1504,7 +1473,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -1570,7 +1542,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -1679,7 +1654,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "targets": [
@@ -1799,7 +1774,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "targets": [
@@ -1899,7 +1874,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -1994,7 +1972,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -2101,7 +2082,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "targets": [
@@ -2197,7 +2178,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -2329,7 +2313,7 @@
                 },
                 "textMode": "value",
                 "text": {
-                  "valueSize": 24
+                  "valueSize": 20
                 }
               },
               "targets": [
@@ -2488,6 +2472,11 @@
               },
               "width": 2,
               "height": 3,
+              options: {
+                "text": {
+                  "valueSize": 20
+                }
+              },
               "targets": [
                 {
                   "datasource": {
@@ -2522,6 +2511,11 @@
               },
               "width": 2,
               "height": 3,
+              options: {
+                "text": {
+                  "valueSize": 20
+                }
+              },
               "fieldConfig": {
                 "defaults": {
                   "decimals": 2,
@@ -2612,7 +2606,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
@@ -2690,7 +2687,10 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "value",
+                "text": {
+                  "valueSize": 20
+                }
               },
               "targets": [
                 {
