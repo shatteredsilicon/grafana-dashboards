@@ -331,7 +331,7 @@ export const MonitoredInstancesPanel: React.FC<Props> = ({ options, data, width,
             });
             serviceFrame.fields.find(f => f.name === 'Endpoint')?.values.push(instance.services[i].address + (instance.services[i].port ? ':' + instance.services[i].port : ''));
             serviceFrame.fields.find(f => f.name === 'Region')?.values.push(instance.services[i].region);
-            serviceFrame.fields.find(f => f.name === 'Engine')?.values.push(instance.services[i].engine + ' ' + instance.services[i].engine_version);
+            serviceFrame.fields.find(f => f.name === 'Engine')?.values.push((instance.services[i].engine ?? '') + ' ' + (instance.services[i].engine_version ?? ''));
             serviceFrame.fields.find(f => f.name === 'Remove')?.values.push({node: instance.name});
             serviceFrame.length += 1;
           }
