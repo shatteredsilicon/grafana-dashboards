@@ -1,17 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { DataFrame, Field, FieldConfig, FieldType, PanelProps } from '@grafana/data';
-import { IconButton, Icon, Stack, Table, TableCellDisplayMode, TableCustomCellOptions, TableFieldOptions, Tooltip, useTheme2, Text, TextLink } from '@grafana/ui';
+import { DataFrame, Field, FieldConfig, FieldType, GrafanaTheme2, PanelProps } from '@grafana/data';
+import { IconButton, Stack, Table, TableCellDisplayMode, TableCustomCellOptions, TableFieldOptions, Tooltip, useTheme2, Text, TextLink, InlineSwitch } from '@grafana/ui';
+import { TableCellHeight } from '@grafana/schema';
 import { HealthAlertsState, InstanceServiceState, MonitoredInstancesOptions, NodeInstance } from '../types';
 import { setDynamicPanelHeight } from 'panels/utils';
 import { cloneDeep } from "lodash";
-
-import { Switch } from './Switch';
+import { css } from '@emotion/css';
 
 interface Props extends PanelProps<MonitoredInstancesOptions> { }
+
+const getStyles = (theme: GrafanaTheme2) => {
+  return {
+    warningSwitch: css`
+      input:checked + label {
+        background: ${theme.colors.warning.main};
+        border-color: ${theme.colors.warning.main};
+
+        &:hover {
+          background: ${theme.colors.warning.shade};
+          border-color: ${theme.colors.warning.shade};
+        }
+      }
+    `
+  };
+}
 
 export const MonitoredInstancesPanel: React.FC<Props> = ({ options, data, width, height }) => {
   const domRef = useRef<HTMLDivElement | null>(null);
   const theme = useTheme2();
+  const styles = getStyles(theme);
 
   const [instances, setInstances] = useState<NodeInstance[]>();
 
@@ -48,7 +65,7 @@ export const MonitoredInstancesPanel: React.FC<Props> = ({ options, data, width,
     }
   }
 
-  function switchHealthAlerts(index: number, enabled: boolean) {
+  function switchHealthAlerts(index: number, enabled: boolean, category: string) {
     const text = `Deleting the health alerts will also delete any changes that may have been manually made to it. Aure you sure?`;
     if (!enabled && !confirm(text)) {
       return;
@@ -60,12 +77,13 @@ export const MonitoredInstancesPanel: React.FC<Props> = ({ options, data, width,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        enabled: enabled
+        enabled: enabled,
+        category: category
       })
     })
       .then(res => {
         if (res.ok) {
-          instances![index].health_alerts_state = enabled ? HealthAlertsState.Enabled : HealthAlertsState.NotEnabled;
+          instances![index].health_alerts_status[category] = enabled ? HealthAlertsState.Enabled : HealthAlertsState.NotEnabled;
           setInstances([...(instances || [])]);
         }
       });
@@ -99,22 +117,29 @@ export const MonitoredInstancesPanel: React.FC<Props> = ({ options, data, width,
     cellComponent: props => {
       return (
         <Stack direction='row' alignItems='center' height='100%'>
-          {props.value === HealthAlertsState.PartiallyEnabled
+          {['MySQL', 'MongoDB'].map(name => {
+            const status = (props.value as {[k: string]: number})?.[name.toLowerCase()];
+            return status === HealthAlertsState.PartiallyEnabled || (status === HealthAlertsState.Enabled && (props.value as {[k: string]: number})?.['system'] === HealthAlertsState.PartiallyEnabled)
               ? <>
-                  <Switch
-                    value={!!props.value}
-                    onChange={e=>switchHealthAlerts(props.rowIndex, e.currentTarget.checked)}
-                    color={theme.colors.warning}
-                  />
-                  <Tooltip placement='top' content='One or more health alerts are not enabled, consider re-trigger the switch to enable them'>
-                    <Icon name='question-circle' />
+                  <Tooltip theme='error' content='One or more health alerts are not enabled, consider re-trigger the switch to enable them'>
+                    <span>
+                      <InlineSwitch
+                        value={true}
+                        onChange={e=>switchHealthAlerts(props.rowIndex, e.currentTarget.checked, name.toLocaleLowerCase())}
+                        label={name}
+                        showLabel
+                        className={styles.warningSwitch}
+                      />
+                    </span>
                   </Tooltip>
                 </>
-              : <Switch
-                  value={!!props.value}
-                  onChange={e=>switchHealthAlerts(props.rowIndex, e.currentTarget.checked)}
+              : <InlineSwitch
+                  value={!!status}
+                  onChange={e=>switchHealthAlerts(props.rowIndex, e.currentTarget.checked, name.toLocaleLowerCase())}
+                  label={name}
+                  showLabel
                 />
-          }
+          })}
         </Stack>
       );
     }
@@ -289,10 +314,11 @@ export const MonitoredInstancesPanel: React.FC<Props> = ({ options, data, width,
       <Table
         width={width}
         height={height}
+        cellHeight={TableCellHeight.Lg}
         data={instances?.reduce((acc, instance) => {
           acc.fields.find(f => f.name === 'Name')?.values.push({ name: instance.name, state: instance.services.findIndex(s => s.state === InstanceServiceState.Active) !== -1 ? InstanceServiceState.Active : InstanceServiceState.Inactive });
           acc.fields.find(f => f.name === 'Services')?.values.push(instance.services.length);
-          acc.fields.find(f => f.name === 'Health Alerts')?.values.push(instance.health_alerts_state);
+          acc.fields.find(f => f.name === 'Health Alerts')?.values.push(instance.health_alerts_status);
           acc.fields.find(f => f.name === 'Remove')?.values.push(null);
           const serviceFrame: DataFrame = cloneDeep(defaultServiceFrame);
           for (let i = 0; i < instance.services.length; i++) {
