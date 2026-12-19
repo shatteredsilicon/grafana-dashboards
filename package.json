@@ -4,7 +4,7 @@
   "license": "AGPL-3.0",
   "scripts": {
     "prebuild": "rm -rf dist",
-    "build": "webpack -c ./.config/webpack/webpack.config.ts --env prod --env VERSION=$VERSION && node convert-dashboards.js",
+    "build": "webpack -c ./.config/webpack/webpack.config.ts --env production --env VERSION=$VERSION && node convert-dashboards.js",
     "postbuild": "mkdir -p dist/alerts dist/dashboards && cp alerts/*.json dist/alerts/ && cp dashboards/*.json dist/dashboards/",
     "lint": "eslint --cache --ignore-path ./.gitignore --ext .js,.jsx,.ts,.tsx ."
   },

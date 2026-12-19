@@ -1,3 +1,5 @@
+import { Procedure, Table } from "panels/ssm-qan-panel/types";
+
 export enum TextMode {
   Code = 'code',
   HTML = 'html',
@@ -40,7 +42,9 @@ export const defaultCodeOptions: Partial<CodeOptions> = {
 
 export interface TuningSetting {
   name: string;
-  reports(name: string, row: Element): Promise<TuningReport[]|undefined>;
+  legends?: [string, string][];
+  conclusion?(instance: string, current: string, proposed: string, extras: {[k: string]: any }): string;
+  reports(instance: string, ts: TuningSetting, row: Element): Promise<TuningReport[]|undefined>;
 }
 
 export interface TuningReportImage {
@@ -53,14 +57,35 @@ export interface TuningReport {
   image: TuningReportImage;
   current: string;
   proposed: string;
+  conclusion?: string;
+}
+
+export interface ExplainRow {
+  Id:           number | null;
+  SelectType:   string | null;
+  Table:        string | null;
+  Partitions:   string | null;
+  CreateTable:  string | null;
+  Type:         string | null;
+  PossibleKeys: string | null;
+  Key:          string | null;
+  KeyLen:       string | null;
+  Ref:          string | null;
+  Rows:         number | null;
+  Filtered:     number | null;
+  Extra:        string | null;
 }
 
 export interface QueryReport {
   checksum: string;
   abstract: string;
   fingerprint: string;
+  tables: Table[];
+  procedures: Procedure[];
   instance_ids: number[];
+  db: string;
   example: string;
+  explain: string;
   percentage: number;
   query_count: number;
   query_time_sum: number;

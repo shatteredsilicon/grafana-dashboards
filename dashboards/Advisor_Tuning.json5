@@ -289,7 +289,8 @@
           "calcs": [
             "mean",
             "max",
-            "min"
+            "min",
+            "last"
           ],
           "displayMode": "table",
           "placement": "bottom",
@@ -4005,7 +4006,8 @@ or on() vector(-2) \n\
           "calcs": [
             "mean",
             "max",
-            "min"
+            "min",
+            "last"
           ],
           "displayMode": "table",
           "placement": "bottom",
@@ -4604,7 +4606,8 @@ or on() vector(-3) \n\
           "calcs": [
             "mean",
             "max",
-            "min"
+            "min",
+            "last"
           ],
           "displayMode": "table",
           "placement": "bottom",
