@@ -25,6 +25,7 @@ export interface Instance {
 
 export interface Data {
   instances: Instance[]
+  allInstances: Instance[]
   mysqlInstances: Instance[]
   mongodbInstances: Instance[]
   postgresqlInstances: Instance[]
@@ -68,6 +69,7 @@ export function useInstance(replaceVariables: InterpolateFunction) {
         const filteredInstances = instances.filter(inst => Array.isArray(hosts) ? hosts.includes(inst.Name) : inst.Name === hosts).map(inst => { return { ...inst, Agent: agentsByParentUUID[inst.ParentUUID] } })
         setData({
           instances: filteredInstances,
+          allInstances: instances,
           mysqlInstances: filteredInstances.filter(inst => inst.Subsystem === Subsystem.MySQL),
           mongodbInstances: filteredInstances.filter(inst => inst.Subsystem === Subsystem.MongoDB),
           postgresqlInstances: filteredInstances.filter(inst => inst.Subsystem === Subsystem.PostgreSQL),

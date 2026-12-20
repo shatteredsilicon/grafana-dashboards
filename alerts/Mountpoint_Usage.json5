@@ -79,5 +79,6 @@
   "title": "Mountpoint Usage - {{ .Instance }}",
   "uid": "ssm-mountpoint-usage-{{ .Instance }}",
   "dashboardUID": "ssm-health-check",
-  "panelID": 11
+  "panelID": 11,
+  "category": "system"
 }

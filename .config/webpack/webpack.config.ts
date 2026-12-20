@@ -68,6 +68,7 @@ export async function getEntries(env: any): Promise<any[]> {
         '@grafana/ui',
         '@grafana/runtime',
         '@grafana/data',
+        '@grafana/scenes',
 
         // Mark legacy SDK imports as external if their name starts with the "grafana/" prefix
         (
@@ -123,8 +124,12 @@ export async function getEntries(env: any): Promise<any[]> {
             use: ['style-loader', 'css-loader', 'sass-loader'],
           },
           {
-            test: /\.md$/, // matches imports with ?raw query
+            test: /\.(md|lua)$/,
             type: 'asset/source', // tells webpack to load the content as a string
+          },
+          {
+            test: /\.(png|odt)$/,
+            type: 'asset/inline', // tells webpack to load the content as a base64
           }
         ],
       },

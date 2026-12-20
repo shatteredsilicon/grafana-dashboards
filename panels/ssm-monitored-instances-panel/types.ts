@@ -35,7 +35,7 @@ export enum HealthAlertsState {
 export interface NodeInstance {
   name: string;
   services: NodeInstanceService[];
-  health_alerts_state: number;
+  health_alerts_status: { [k: string]: number };
 }
 
 export enum InstanceServiceState {

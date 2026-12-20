@@ -289,7 +289,8 @@
           "calcs": [
             "mean",
             "max",
-            "min"
+            "min",
+            "last"
           ],
           "displayMode": "table",
           "placement": "bottom",
@@ -2059,7 +2060,7 @@ max( \n\
       max(irate(node_disk_reads_completed_total{instance=~\"$host\", device=~\"$device\"}[5m])) \n\
     ) \n\
     or \n\
-    sum by (instance) ( \n\
+    max( \n\
       max_over_time(rdsosmetrics_diskIO_readIOsPS{instance=~\"$host\", device=~\"$device\"}[$interval]) \n\
       or \n\
       max_over_time(rdsosmetrics_diskIO_readIOsPS{instance=~\"$host\", device=~\"$device\"}[5m]) \n\
@@ -2077,7 +2078,7 @@ max( \n\
       max(irate(node_disk_writes_completed_total{instance=~\"$host\", device=~\"$device\"}[5m])) \n\
     ) \n\
     or \n\
-    sum by (instance) ( \n\
+    max( \n\
       max_over_time(rdsosmetrics_diskIO_writeIOsPS{instance=~\"$host\", device=~\"$device\"}[$interval]) \n\
       or \n\
       max_over_time(rdsosmetrics_diskIO_writeIOsPS{instance=~\"$host\", device=~\"$device\"}[5m]) \n\
@@ -4005,7 +4006,8 @@ or on() vector(-2) \n\
           "calcs": [
             "mean",
             "max",
-            "min"
+            "min",
+            "last"
           ],
           "displayMode": "table",
           "placement": "bottom",
@@ -4604,7 +4606,8 @@ or on() vector(-3) \n\
           "calcs": [
             "mean",
             "max",
-            "min"
+            "min",
+            "last"
           ],
           "displayMode": "table",
           "placement": "bottom",
@@ -8335,7 +8338,6 @@ mysql_global_variables_max_connections{instance=~\"$host\"} \n\
       "type": "ssm-blockmap-panel"
     }
   ],
-  "refresh": "1m",
   "schemaVersion": 38,
   "style": "dark",
   "tags": [
@@ -8445,7 +8447,7 @@ mysql_global_variables_max_connections{instance=~\"$host\"} \n\
         "multiFormat": "regex values",
         "name": "device",
         "options": [],
-        "query": "label_values({__name__=~\"node_disk_reads_completed|node_disk_reads_completed_total|rdsosmetrics_diskIO_readIOsPS\", instance=~\"$host\", device!~\"dm-.+\"}, device)",
+        "query": "label_values({__name__=~\"node_disk_reads_completed|node_disk_reads_completed_total|rdsosmetrics_diskIO_readIOsPS\", instance=~\"$host\", device!~\"(dm-.+|^zd.*|^sd.*[0-9]$|^vd.*[0-9]$)\"}, device)",
         "refresh": 2,
         "refresh_on_load": false,
         "regex": "",
